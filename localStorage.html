@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Notes App</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+    }
+    textarea {
+      width: 100%;
+      height: 150px;
+      padding: 10px;
+      font-size: 16px;
+    }
+    button {
+      margin-top: 10px;
+      padding: 10px 20px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <h1>📝 Notes App</h1>
+  <textarea id="note" placeholder="Write your note here..."></textarea>
+  <br>
+  <button id="saveBtn">Save Note</button>
+
+  <script>
+    const noteArea = document.getElementById("note");
+    const saveBtn = document.getElementById("saveBtn");
+
+    // Load saved note from localStorage when page loads
+    // window.onload = () => {
+    //   const savedNote = localStorage.getItem("myNote");
+    //   if (savedNote) {
+    //     noteArea.value = savedNote;
+    //   }
+    // };
+
+
+    document.addEventListener("DOMContentLoaded", function () {
+  const savedNote = localStorage.getItem("myNote");
+  if (savedNote) {
+    noteArea.value = savedNote;
+  }
+});
+
+
+    // Save note to localStorage when button is clicked
+    saveBtn.addEventListener("click", () => {
+      localStorage.setItem("myNote", noteArea.value);
+      alert("Note saved! ✅");
+    });
+  </script>
+</body>
+</html>
